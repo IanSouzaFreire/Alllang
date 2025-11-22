@@ -1,6 +1,6 @@
 // C++
 
-typedef struct Vec2 {
+struct Vec2 {
   double x;
   double y;
 
@@ -16,15 +16,15 @@ typedef struct Vec2 {
     this->x *= scalar;
     this->y *= scalar;
   }
-} Vec2;
+};
 
-typedef struct Size {
+struct Size {
   double width;
   double height;
 
   Size(const double& w, const double& h) noexcept
   : width(w), height(h) {}
-} Size;
+};
 
 class MovableObject;
 class Car;
