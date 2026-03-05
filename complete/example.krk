@@ -1,0 +1,55 @@
+# Kuroko
+
+class Vec2:
+    def __init__(x: float, y: float):
+        self.x = x
+        self.y = y
+
+    def add(self, other: Vec2):
+        self.x += other.x
+        self.y += other.y
+
+    def scale(scalar: float):
+        return Vec2(self.x * scalar, self.y * scalar)
+
+class Size:
+    def __init__(width: float, height: float):
+        self.width = width
+        self.height = height
+
+class GameObject:
+    def __init__(position: Vec2, size: Size):
+        self.position = position
+        self.size = size
+
+    def horizontal_collision(other: GameObject):
+        return (other.position.x < self.position.x + self.size.width and
+                other.position.x + other.size.width > self.position.x)
+
+    def vertical_collision(other: GameObject):
+        return (other.position.y < self.position.y + self.size.height and
+                other.position.y + other.size.height > self.position.y)
+
+    def collide(other: GameObject):
+        return self.horizontal_collision(other) and self.vertical_collision(other)
+
+class MovableObject(GameObject):
+    def __init__(position: Vec2, size: Size, velocity: Vec2, acceleration: Vec2):
+        super().__init__(position, size)
+        self.velocity = velocity
+        self.acceleration = acceleration
+
+    def update(delta_time: float):
+        self.velocity.add(self.acceleration.scale(delta_time))
+        self.position.add(self.velocity.scale(delta_time))
+
+class Car(MovableObject):
+    def __init__(position: Vec2, size: Size, velocity: Vec2, acceleration: Vec2, turn_angle: float):
+        super().__init__(position, size, velocity, acceleration)
+        self.turn_angle = turn_angle
+
+    def turn(angle: float):
+        self.turn_angle += angle
+
+    def update(delta_time: float):
+        super().update(delta_time)

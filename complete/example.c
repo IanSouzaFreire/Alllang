@@ -1,12 +1,6 @@
 // C
 
-// versions with no support for bool
-#ifdef OLD_C
-typedef alignas(1) unsigned int bool; // technically holds up to 255
-const bool true = 0b1;
-const bool false = 0b0;
-const bool unsure = 0b10; // ;D
-#endif
+#include <stdbool.h>
 
 typedef struct {
 	double x;
@@ -50,17 +44,17 @@ GameObject newGameObject(const Vec2* position, const Size* size) {
 	return g;
 }
 
-TRUE GameObjectHorizontalCollision(const GameObject* a, const GameObject* b) {
+bool GameObjectHorizontalCollision(const GameObject* a, const GameObject* b) {
 	return (b->position.x < a->position.x + a->size.width &&
 	        b->position.x + b->size.width > a->position.x);
 }
 
-TRUE GameObjectVerticalCollision(const GameObject* a, const GameObject* b) {
+bool GameObjectVerticalCollision(const GameObject* a, const GameObject* b) {
 	return (b->position.y < a->position.y + a->size.height &&
 	        b->position.y + b->size.height > a->position.y);
 }
 
-TRUE GameObjectCollide(const GameObject* a, const GameObject* b) {
+bool GameObjectCollide(const GameObject* a, const GameObject* b) {
 	return GameObjectHorizontalCollision(a, b) && GameObjectVerticalCollision(a, b);
 }
 

@@ -1,48 +1,46 @@
 // C++
 
 struct Vec2 {
-  double x;
-  double y;
+  double x, y;
 
-  Vec2(const double& X, const double& Y) noexcept
+  explicit constexpr Vec2(double X, double Y) noexcept
   : x(X), y(Y) {}
 
-  void add(const Vec2& other) noexcept {
-    this->x += other.x;
-    this->y += other.y;
+  constexpr inline Vec2& operator=(const Vec2& other) noexcept = default;
+
+  constexpr inline Vec2 operator+(const Vec2& other) noexcept {
+    return Vec2{ this->x + other.x, this->y + other.y };
   }
 
-  void scale(const double& scalar) noexcept {
-    this->x *= scalar;
-    this->y *= scalar;
+  constexpr inline Vec2 scale(double scalar) noexcept {
+    return Vec2{ this->x * scalar, this->y * scalar };
   }
 };
 
 struct Size {
-  double width;
-  double height;
+  double width, height;
 
-  Size(const double& w, const double& h) noexcept
+  explicit constexpr Size(double w, double h) noexcept
   : width(w), height(h) {}
 };
 
 class MovableObject;
-class Car;
 
 class GameObject {
   friend MovableObject;
   Vec2 position;
   Size size;
 public:
-  GameObject(const Vec2& position, const Size& size) noexcept
-  : position(position), size(size) {}
 
-  bool horizontalCollision(const GameObject& other) noexcept {
+  constexpr GameObject(const Vec2& position_, const Size& size_) noexcept
+  : position(position_), size(size_) {}
+
+  constexpr inline bool horizontalCollision(const GameObject& other) noexcept {
     return (other.position.x < this->position.x + this->size.width &&
             other.position.x + other.size.width > this->position.x);
   }
 
-  bool verticalCollision(const GameObject& other) {
+  constexpr inline bool verticalCollision(const GameObject& other) noexcept {
     return (other.position.y < this->position.y + this->size.height &&
             other.position.y + other.size.height > this->position.y);
   }
@@ -52,17 +50,19 @@ public:
   }
 };
 
+class Car;
+
 class MovableObject : GameObject {
   friend Car;
   Vec2 velocity;
   Vec2 acceleration;
 public:
-  MovableObject(const Vec2& position, const Size& size, const Vec2& velocity, const Vec2& acceleration) noexcept
+  constexpr MovableObject(const Vec2& position, const Size& size, const Vec2& velocity, const Vec2& acceleration) noexcept
   : GameObject::GameObject(position, size), velocity(velocity), acceleration(acceleration) {}
 
-  void update(const double& deltaTime) noexcept {
-    this->velocity.add(this->acceleration.scale(deltaTime));
-    this->position.add(this->velocity.scale(deltaTime));
+  constexpr inline void update(double deltaTime) noexcept {
+    this->velocity = this->velocity + this->acceleration.scale(deltaTime);
+    this->position = this->position + this->velocity.scale(deltaTime);
   }
 };
 

@@ -1,0 +1,144 @@
+// DreamBerd | GulfOfMexico
+
+class VecFactory {
+   function makeVec2() => {
+      class Vec2 {
+         var var x = 0!
+         var var y = 0!
+
+         function init(horizontal, vertical) => {
+            x = horizontal!
+            y = vertical!
+         }
+
+         function add(horizontal, vertical) => {
+            x = x+horizontal!
+            y = y+vertical!
+         }
+
+         function scale(horizontal, vertical) => {
+            x = x*horizontal!
+            y = y*vertical!
+         }
+      }
+
+      var var vec = new Vec2()!
+      return vec!
+   }
+}
+
+const var vec_factory = new VecFactory()!
+
+class SizeFactory {
+   function makeSize2D() => {
+      class Size2D {
+         var var w = 0!
+         var var h = 0!
+
+         function init(width, height) => {
+            w = width!
+            h = height!
+         }
+      }
+
+      var var siz = new Size2D()!
+      return siz!
+   }
+}
+
+const var size_factory = new SizeFactory()!
+
+class Object2DFactory {
+   function makeCommon() => {
+      class GameObject {
+         var var position = vec_factory.makeVec2().init(0, 0)!
+         var var size = size_factory.makeSize2D().init(0, 0)!
+
+         function horizontal_collision(x, w) => {
+            // i dont know how to do it ;n;
+         }
+
+         function vertical_collision(y, h) => {
+            // ...
+         }
+
+         function collide(x, y, w, h) => {
+            // ...
+         }
+      }
+
+      var var obj = new GameObject()!
+      return obj!
+   }
+
+   function makeMovable() => {
+      class MovableGameObject {
+         var var acceleration = vec_factory.makeVec2().init(0, 0)!
+         var var velocity = vec_factory.makeVec2().init(0, 0)!
+         var var position = vec_factory.makeVec2().init(0, 0)!
+         var var size = size_factory.makeSize2D().init(0, 0)!
+
+         function horizontal_collision(x, w) => {
+            // ...
+         }
+
+         function vertical_collision(y, h) => {
+            // ...
+         }
+
+         function collide(x, y, w, h) => {
+            // ...
+         }
+
+         function update(Δ) => {
+            acceleration.scale(Δ)!
+            velocity.add(acceleration.x, acceleration.y)!
+
+            velocity.scale(Δ)!
+            position.add(velocity.x, velocity.y)!
+         }
+      }
+
+      var var obj = new MovableGameObject()!
+      return obj!
+   }
+
+   function makeCar() => {
+      class MovableGameObjectCar {
+         var var acceleration = vec_factory.makeVec2().init(0, 0)!
+         var var velocity = vec_factory.makeVec2().init(0, 0)!
+         var var position = vec_factory.makeVec2().init(0, 0)!
+         var var size = size_factory.makeSize2D().init(0, 0)!
+         var var turn_angle = 0!
+
+         function horizontal_collision(x, w) => {
+            // ...
+         }
+
+         function vertical_collision(y, h) => {
+            // ...
+         }
+
+         function collide(x, y, w, h) => {
+            // ...
+         }
+
+         function update(Δ) => {
+            acceleration.scale(Δ)!
+            velocity.add(acceleration.x, acceleration.y)!
+
+            velocity.scale(Δ)!
+            position.add(velocity.x, velocity.y)!
+         }
+
+         function turn(∠) => {
+            turn_angle = turn_angle+∠!
+         }
+      }
+
+      var var obj = new MovableGameObjectCar()!
+      return obj!
+   }
+}
+
+const var object_factory = new Object2DFactory()!
